@@ -5,11 +5,10 @@ traceable candidate sets for each target. It follows Fab, VHH, or mixed
 libraries across selection rounds, identifies CDR sequences, quantifies clones,
 and compares their abundance across targets and selection conditions.
 
-A useful lead is more than the most abundant read. NGSAbDiscov brings together
-experimental selection evidence, repertoire context, campaign history, and
-optional Delphi PSR and SEC scores. The final workbooks retain the underlying
-frequencies, sequences, flags, and model scores so each candidate can be
-reviewed before ordering.
+NGSAbDiscov ranks leads using experimental selection evidence, repertoire
+context, campaign history, and optional Delphi PSR and SEC scores. The final
+workbooks retain frequencies, sequences, flags, and model scores so each
+candidate can be reviewed before ordering.
 
 ## Main workflow
 
@@ -57,7 +56,7 @@ The main outputs are:
 - `plots/*.png`, plus `report.html` and optionally `report.pdf`
 - `run_manifest.json`, which records the completed run
 
-## Example campaign: MiSeq 117
+## Historical campaign: MiSeq 117
 
 The following results come from a VHH selection campaign processed with
 NGSAbDiscov. The run contained 39 samples, 11 targets, and selection rounds 3
@@ -81,15 +80,6 @@ libraries easy to identify before lead ranking.
 
 <p align="center">
   <img src="images/examples/miseq117/sequencing-depth.png" alt="Raw and merged read counts for the 39 MiSeq 117 samples" width="900">
-</p>
-
-### Repertoire diversity
-
-The target-level view summarizes the sample distribution for each target while
-the colored points retain the selection-round identity of individual samples.
-
-<p align="center">
-  <img src="images/workflow/shannon-diversity-by-target.png" alt="Shannon diversity distributions by target with samples colored by selection round" width="900">
 </p>
 
 The median Shannon diversity decreased from 10.39 in round 3 to 7.70 in round
@@ -141,14 +131,6 @@ sequences, respectively.
 
 ### Delphi PSR and SEC profiles
 
-The target-level PSR plot shows the distribution of sequence scores for each
-target. The dashed line marks the report's 0.5 display threshold; selection
-frequency and enrichment remain separate evidence in the lead review.
-
-<p align="center">
-  <img src="images/workflow/delphi-psr-score-by-target.png" alt="Delphi PSR mean score distributions by target with a threshold at 0.5" width="800">
-</p>
-
 The Delphi profiles compare sequence features above and below the 0.5 score
 threshold. Each panel shows one HCDR3 or heavy-chain property, including amino
 acid counts, loop length, net charge, and isoelectric point. These distributions
@@ -178,6 +160,38 @@ to review candidate leads.
 The cross-target QC distribution was wide. Most samples were near the low end,
 but the maximum reached 37.53%, identifying a sample that warrants review
 before ordering leads.
+
+## Latest completed campaign: MiSeq 121
+
+The project S3 inventory checked on December 10, 2026, listed MiSeq 121 as the
+newest run. The completed VHH analysis covered 54 samples and 20 targets. It
+processed
+9,454,218 read pairs, merged 9,020,354 reads, and reported a median merge rate
+of 95.375%. Across the run, the pipeline observed 150,046 unique CDR3 sequences
+and wrote 20 final-lead workbooks. Delphi completed successfully for all 20
+targets, with 9,893 rows receiving valid prediction outputs after sequence
+checks and per-target input limits.
+
+<p align="center">
+  <img src="images/miseq121/sequencing_depth.png" alt="Raw and merged read counts for the 54 MiSeq 121 samples" width="900">
+</p>
+
+<p align="center">
+  <img src="images/miseq121/diversity_by_target_shannon.png" alt="Shannon diversity by target for MiSeq 121" width="900">
+</p>
+
+<p align="center">
+  <img src="images/miseq121/rarefaction_100nM_samples.png" alt="Rarefaction curves for MiSeq 121 samples selected at 100 nM" width="900">
+</p>
+
+<p align="center">
+  <img src="images/miseq121/delphi_psr_score_distribution.png" alt="Delphi PSR score distributions for MiSeq 121" width="900">
+</p>
+
+The [MiSeq 121 figure catalog](images/miseq121/README.md) links all 107 figures
+embedded in the completed `report.html`: campaign QC, diversity, rarefaction,
+Delphi results, fold-change plots, and sequence logos for every reported
+target.
 
 ## Features
 
